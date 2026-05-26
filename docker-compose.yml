@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: hw8-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: taxi
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./data:/data
+    shm_size: 1g
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: hw8-clickhouse
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - chdata:/var/lib/clickhouse
+      - ./data:/data
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+
+volumes:
+  pgdata:
+  chdata:
